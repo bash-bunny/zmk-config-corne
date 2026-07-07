@@ -12,7 +12,7 @@
         keymap {
                 compatible = "zmk,keymap";
 
-                base_layer {
+                default_layer {
 // -----------------------------------------------------------------------------------------
 // |  TAB |  B  |  L  |  D  |  C  |  V  |   |  J  |  Y   |  O  |  U  |  ,  | BKSP |
 // | CTRL |  N  |  R  |  T  |  S  |  G  |   |  P  |  H   |  A  |  E  |  I  | /    |
@@ -23,10 +23,10 @@
    &kp TAB   &kp B &kp L &kp D &kp C &kp V   &kp J &kp Y  &kp O     &kp U   &kp COMMA    &kp BSPC
    &kp LCTRL &kp N &kp R &kp T &kp S &kp G   &kp P &kp H  &kp A     &kp E   &kp I &kp FSLH
    &kp LSHFT &kp X &kp Q &kp M &kp W &kp Z   &kp K &kp F  &kp SQT &kp SEMI &kp DOT &kp RALT
-                    &mo NUM &mo NAV &kp ESC   &kp SPACE &mo SYM &kp RET
+                    &kp LGUI &mo 1 &kp ESC   &kp SPACE &mo 2 &kp RET
                         >;
                 };
-                num_layer {
+                lower_layer {
 // -----------------------------------------------------------------------------------------
 // |  TAB |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  | BKSP |
 // | BTCLR| BT1 | BT2 | BT3 | BT4 | BT5 |   | LFT | DWN |  UP | RGT |     |      |
@@ -41,7 +41,7 @@
                         >;
                 };
 
-                sym_layer {
+                raise_layer {
 // -----------------------------------------------------------------------------------------
 // |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BKSP |
 // | CTRL |     |     |     |     |     |   |  -  |  =  |  [  |  ]  |  \  |  `   |
@@ -56,25 +56,12 @@
                         >;
                 };
 
-                nav_layer {
-                        display-name = "Nav";
-
-                        bindings = <
-                        &trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
-                        &trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
-                        &trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
-                                      &trans &trans &trans                &trans &trans &trans
-                        
+                extra 1 {
+                        status = "reserved";
                 };
 
-                sys_layer {
-                        display-name = "Sys";
-
-                        bindings = <
-                        &trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
-                        &trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
-                        &trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
-                                      &trans &trans &trans                &trans &trans &trans
+                extra 2 {
+                        status = "reserved";
                 };
 
                 extra_3 {
