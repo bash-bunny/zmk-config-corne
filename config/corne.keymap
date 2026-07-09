@@ -51,33 +51,33 @@
 
                 num_layer {
 // -----------------------------------------------------------------------------------------
-// Hold right thumb NUM. Lef hand becomes a numpad.
-// |      |     |  7  |  8  |  9  |  /  |   |     |     |     |     |     | BKSP |
-// |      |     |  4  |  5  |  6  |  *  |   |     |     |     |     |     | DEL  |
-// |      |     |  1  |  2  |  3  |  +  |   |     |     |     |     |     |      |
+// Hold right thumb NUM. Left hand becomes numpad + numeric/shell operators.
+// |  ^   |  %  |  7  |  8  |  9  |  /  |   |     |     |     |     |     | BKSP |
+// |  =   |  &  |  4  |  5  |  6  |  *  |   |     |     |     |     |     | DEL  |
+// |  <   |  >  |  1  |  2  |  3  |  +  |   |     |     |     |     |     |      |
 //                    |  0  |  .  |  -  |   | SPC |     | RET |
                         display-name = "Num";
                         bindings = <
-   &trans &trans &kp N7 &kp N8 &kp N9 &kp FSLH   &trans &trans &trans &trans &trans &kp BSPC
-   &trans &trans &kp N4 &kp N5 &kp N6 &kp STAR   &trans &trans &trans &trans &trans &kp DEL
-   &trans &trans &kp N1 &kp N2 &kp N3 &kp PLUS   &trans &trans &trans &trans &trans &trans
+   &kp CARET &kp PRCNT &kp N7 &kp N8 &kp N9 &kp FSLH   &trans &trans &trans &trans &trans &kp BSPC
+   &kp EQUAL &kp AMPS  &kp N4 &kp N5 &kp N6 &kp STAR   &trans &trans &trans &trans &trans &kp DEL
+   &kp LT    &kp GT    &kp N1 &kp N2 &kp N3 &kp PLUS   &trans &trans &trans &trans &trans &trans
                     &kp N0 &kp DOT &kp MINUS   &kp SPACE &trans &kp RET
                         >;
                 };
 
                 sym_layer {
 // -----------------------------------------------------------------------------------------
-// Hold ESC/SYM. Shell/programming symbols live mostly on the right hand.
-// |      |     |     |     |     |     |   |  !  |  @  |  #  |  $  |  %  | BKSP |
-// |      |     |     |     |     |     |   |  |  |  *  |  \  |  -  |  _  |  =   |
-// |      |     |     |     |     |     |   |  (  |  )  |  [  |  ]  |  {  |  }   |
-//                    |  `  |  ~  |     |   | SPC |     | RET |
+// Hold left thumb ESC/SYM. Shell/programming symbols live on the right hand.
+// |      |     |     |     |     |     |   |  !  |  @  |  #  |  $  |  `  |  ~  |
+// |      |     |     |     |     |     |   |  |  |  &  |  *  |  \  |  _  |  =  |
+// |      |     |     |     |     |     |   |  (  |  )  |  [  |  ]  |  {  |  }  |
+//                    |     |     |     |   |  ?  |  :  |  "  |
                         display-name = "Sym";
                         bindings = <
-   &trans &trans &trans &trans &trans &trans   &kp EXCL &kp AT   &kp HASH &kp DLLR  &kp PRCNT &kp BSPC
-   &trans &trans &trans &trans &trans &trans   &kp PIPE &kp STAR &kp BSLH &kp MINUS &kp UNDER &kp EQUAL
+   &trans &trans &trans &trans &trans &trans   &kp EXCL &kp AT   &kp HASH &kp DLLR  &kp GRAVE &kp TILDE
+   &trans &trans &trans &trans &trans &trans   &kp PIPE &kp AMPS &kp STAR &kp BSLH  &kp UNDER &kp EQUAL
    &trans &trans &trans &trans &trans &trans   &kp LPAR &kp RPAR &kp LBKT &kp RBKT  &kp LBRC  &kp RBRC
-                    &kp GRAVE &kp TILDE &trans   &kp SPACE &trans &kp RET
+                    &trans &trans &trans   &kp QMARK &kp COLON &kp DQT
                         >;
                 };
 
