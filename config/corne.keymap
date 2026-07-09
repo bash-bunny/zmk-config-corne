@@ -32,19 +32,20 @@
                     &kp LGUI &mo NAV &lt SYM ESC   &kp SPACE &mo NUM &lt SYS RET
                         >;
                 };
+
                 nav_layer {
 // -----------------------------------------------------------------------------------------
 // Hold left thumb NAV. Navigation/editing lives mostly on the right hand.
-// |  TAB |  GUI |  ALT |  CTRL |  SHIFT |  INS |   |  PGUP |  HOME |  UP |  END |  DEL | BKSP |
-// | CTRL |      |      |       |        |      |   | PGDN | LEFT |  DOWN | RGT | END | DEL |
-// | SHFT |      |      |       |        |      |   | C-L | A-L | A-R | C-R |     |      |
+// |  TAB | GUI | ALT | CTRL| SHFT| INS |   | PGUP| HOME|  UP | END | DEL | BKSP |
+// | CTRL |     |     |     |     |     |   | PGDN| LEFT| DOWN| RGT | END | DEL  |
+// | SHFT |     |     |     |     |     |   | C-L | A-L | A-R | C-R |     |      |
 //                    | GUI |     | ESC |   | SPC |     | RET |
                         display-name = "Nav";
                         bindings = <
-   &kp TAB    &kp LGUI       &kp LALTt       &kp LCTRL       &kp LSHIFT       &kp INS         &kp PG_UP   &kp HOME   &kp UP &kp END &kp DEL &kp BSPC
-   &bt LCTRL  &trans &trans &trans &trans &trans   &kp PG_DN &kp LEFT &kp DOWN &kp RIGHT &kp END &kp DEL
-   &kp LSHFT  &trans       &trans       &trans       &trans       &trans         &kp LC(LEFT)   &kp LA(LEFT)  &kp LA(RIGHT) &kp LC(RIGTH)    &trans &trans
-                          	        &kp LGUI     &trans       &kp SCAPE     &kp SPACE &trans   &kp RET
+   &kp TAB   &kp LGUI &kp LALT &kp LCTRL &kp LSHFT &kp INS   &kp PG_UP    &kp HOME     &kp UP        &kp END       &kp DEL  &kp BSPC
+   &kp LCTRL &trans   &trans   &trans    &trans    &trans    &kp PG_DN    &kp LEFT     &kp DOWN      &kp RIGHT     &kp END  &kp DEL
+   &kp LSHFT &trans   &trans   &trans    &trans    &trans    &kp LC(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LC(RIGHT) &trans   &trans
+                    &kp LGUI &trans &kp ESC   &kp SPACE &trans &kp RET
                         >;
                 };
 
