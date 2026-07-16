@@ -12,9 +12,20 @@
 #define NAV 1
 #define NUM 2
 #define SYM 3
-#define SYS 4
+#define WM 4
+#define SYS 5
 
 / {
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        nav_num_sys {
+            if-layers = <NAV NUM>;
+            then-layer = <SYS>;
+        };
+    };
+
         keymap {
                 compatible = "zmk,keymap";
 
@@ -29,23 +40,31 @@
    &kp TAB   &kp B &kp L &kp D &kp C &kp V   &kp J &kp Y  &kp O     &kp U   &kp COMMA    &kp BSPC
    &kp LCTRL &kp N &kp R &kp T &kp S &kp G   &kp P &kp H  &kp A     &kp E   &kp I &kp FSLH
    &kp LSHFT &kp X &kp Q &kp M &kp W &kp Z   &kp K &kp F  &kp SQT &kp SEMI &kp DOT &kp LALT
-                    &kp LGUI &mo NAV &lt SYM ESC   &kp SPACE &mo NUM &lt SYS RET
+                    &kp LGUI &mo NAV &lt SYM ESC   &kp SPACE &mo NUM &lt WM RET
                         >;
                 };
 
                 nav_layer {
 // -----------------------------------------------------------------------------------------
-// Hold left thumb NAV. Navigation/editing lives mostly on the right hand.
-// |  TAB | GUI | ALT | CTRL| SHFT| INS |   | PGUP| HOME|  UP | END | DEL | BKSP |
-// | CTRL |     |     |     |     |     |   | PGDN| LEFT| DOWN| RGT | END | DEL  |
-// | SHFT |     |     |     |     |     |   | C-L | A-L | A-R | C-R |     |      |
-//                    | GUI |     | ESC |   | SPC |     | RET |
-                        display-name = "Nav";
-                        bindings = <
-   &kp TAB   &kp LGUI &kp LALT &kp LCTRL &kp LSHFT &kp INS   &kp PG_UP    &kp HOME     &kp UP        &kp END       &kp DEL  &kp BSPC
-   &kp LCTRL &trans   &trans   &trans    &trans    &trans    &kp PG_DN    &kp LEFT     &kp DOWN      &kp RIGHT     &kp END  &kp DEL
-   &kp LSHFT &trans   &trans   &trans    &trans    &trans    &kp LC(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LC(RIGHT) &trans   &trans
-                    &kp LGUI &trans &kp ESC   &kp SPACE &trans &kp RET
+// Hold left NAV thumb. Application navigation lives on the right hand.
+//
+// | TAB | GUI | ALT | CTRL| SHFT| INS |   | PGUP| S-← | S-↓ | S-↑ | S-→ | BKSP |
+// |CTRL |     |     |     |     |     |   | HOME|  ←  |  ↓  |  ↑  |  →  | END  |
+// |SHFT |     |     |     |     |     |   | PGDN| C-← | A-← | A-→ | C-→ | DEL  |
+//                    |     | NAV |     |   | SPC |     | RET |
+        display-name = "Nav";
+        bindings = <
+   &kp TAB   &kp LGUI &kp LALT &kp LCTRL &kp LSHFT &kp INS
+             &kp PG_UP &kp LS(LEFT) &kp LS(DOWN) &kp LS(UP) &kp LS(RIGHT) &kp BSPC
+
+   &kp LCTRL &none    &none    &none     &none     &none
+             &kp HOME  &kp LEFT     &kp DOWN     &kp UP     &kp RIGHT     &kp END
+
+   &kp LSHFT &none    &none    &none     &none     &none
+             &kp PG_DN &kp LC(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LC(RIGHT) &kp DEL
+
+                    &none &trans &none
+                                 &kp SPACE &none &kp RET
                         >;
                 };
 
@@ -78,6 +97,30 @@
    &trans &trans &trans &trans &trans &trans   &kp PIPE &kp AMPS &kp STAR &kp BSLH  &kp UNDER &kp EQUAL
    &trans &trans &trans &trans &trans &trans   &kp LPAR &kp RPAR &kp LBKT &kp RBKT  &kp LBRC  &kp RBRC
                     &trans &trans &trans   &kp QMARK &kp COLON &kp DQT
+                        >;
+                };
+
+                wm_layer {
+// -----------------------------------------------------------------------------------------
+// Hold right RET/WM thumb. Desktop management lives entirely on the left hand.
+//
+// | TERM | MV-L | MV-D | MV-U | MV-R | RUN  |   |      |      |      |      |      |      |
+// | CLOSE| FC-L | FC-D | FC-U | FC-R | OVER |   |      |      |      |      |      |      |
+// | WS-DN| EXP-L| WIDTH| MAX  | EXP-R| WS-UP|   |      |      |      |      |      |      |
+//                    | WSDN |      | WSUP |   |      |      | WM   |
+        display-name = "WM";
+        bindings = <
+   &kp LG(RET)          &kp LG(LS(H)) &kp LG(LS(J)) &kp LG(LS(K)) &kp LG(LS(L)) &kp LG(D)
+                        &none          &none          &none          &none          &none       &none
+
+   &kp LG(Q)            &kp LG(H)     &kp LG(J)     &kp LG(K)     &kp LG(L)     &kp LG(O)
+                        &none          &none          &none          &none          &none       &none
+
+   &kp LG(LC(LS(J)))    &kp LG(LBKT)  &kp LG(R)     &kp LG(F)     &kp LG(RBKT)  &kp LG(LC(LS(K)))
+                        &none          &none          &none          &none          &none       &none
+
+                    &kp LG(LC(J)) &none &kp LG(LC(K))
+                                      &none &none &trans
                         >;
                 };
 
