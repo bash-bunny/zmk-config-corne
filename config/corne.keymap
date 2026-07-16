@@ -33,13 +33,13 @@
 // -----------------------------------------------------------------------------------------
 // |  TAB |  B  |  L  |  D  |  C  |  V  |   |  J  |  Y   |  O  |  U  |  ,  | BKSP |
 // | CTRL |  N  |  R  |  T  |  S  |  G  |   |  P  |  H   |  A  |  E  |  I  | /    |
-// | SHFT |  X  |  Q  |  M  |  W  |  Z  |   |  K  |  F   |  '  |  ;  |  .  | ALT |
+// | SHFT |  X  |  Q  |  M  |  W  |  Z  |   |  K  |  F   |  '  |  ;  |  .  | SHIFT|
 //                    | GUI | NAV | ESC/SYM |   | SPC | NUM | RET/WM|
                         display-name = "Base";
                         bindings = <
    &kp TAB   &kp B &kp L &kp D &kp C &kp V   &kp J &kp Y  &kp O     &kp U   &kp COMMA    &kp BSPC
    &kp LCTRL &kp N &kp R &kp T &kp S &kp G   &kp P &kp H  &kp A     &kp E   &kp I &kp FSLH
-   &kp LSHFT &kp X &kp Q &kp M &kp W &kp Z   &kp K &kp F  &kp SQT &kp SEMI &kp DOT &kp LALT
+   &kp LSHFT &kp X &kp Q &kp M &kp W &kp Z   &kp K &kp F  &kp SQT &kp SEMI &kp DOT &kp RSHIFT
                     &kp LGUI &mo NAV &lt SYM ESC   &kp SPACE &mo NUM &lt WM RET
                         >;
                 };
