@@ -48,13 +48,13 @@
 // -----------------------------------------------------------------------------------------
 // Hold left NAV thumb. Application navigation lives on the right hand.
 //
-// | TAB | GUI | ALT | CTRL| SHFT| INS |   | PGUP| S-← | S-↓ | S-↑ | S-→ | BKSP |
+// | TAB | GUI | ALT | CTRL| SHFT| ALTGR |   | PGUP| S-← | S-↓ | S-↑ | S-→ | BKSP |
 // |CTRL |     |     |     |     |     |   | HOME|  ←  |  ↓  |  ↑  |  →  | END  |
 // |SHFT |     |     |     |     |     |   | PGDN| C-← | A-← | A-→ | C-→ | DEL  |
 //                    |     | NAV |     |   | SPC |     | RET |
         display-name = "Nav";
         bindings = <
-   &kp TAB   &kp LGUI &kp LALT &kp LCTRL &kp LSHFT &kp INS
+   &kp TAB   &kp LGUI &kp LALT &kp LCTRL &kp LSHFT &sk RALT
              &kp PG_UP &kp LS(LEFT) &kp LS(DOWN) &kp LS(UP) &kp LS(RIGHT) &kp BSPC
 
    &kp LCTRL &none    &none    &none     &none     &none
