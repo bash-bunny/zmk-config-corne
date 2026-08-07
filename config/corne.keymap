@@ -105,7 +105,7 @@
 // Hold right RET/WM thumb. Desktop management lives entirely on the left hand.
 //
 // | TERM | MV-L | MV-D | MV-U | MV-R | RUN  |   |      |      |      |      |      |      |
-// | CLOSE| FC-L | FC-D | FC-U | FC-R | OVER |   |      |      |      |      |      |      |
+// | OVER | FC-L | FC-D | FC-U | FC-R | CLOSE |   |      |      |      |      |      |      |
 // | WS-DN| EXP-L| WIDTH| MAX  | EXP-R| WS-UP|   |      |      |      |      |      |      |
 //                    | WSDN |      | WSUP |   |      |      | WM   |
         display-name = "WM";
