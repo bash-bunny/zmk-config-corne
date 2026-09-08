@@ -65,7 +65,7 @@
 //                    |     | NAV |     |   | SPC |     | RET |
         display-name = "Nav";
         bindings = <
-   &kp TAB   &kp LGUI &mod LALT &mod LCTRL &kp LSHFT &sk RALT  &kp PG_UP &kp LS(LEFT) &kp LS(DOWN) &kp LS(UP) &kp LS(RIGHT) &kp BSPC
+   &kp TAB   &kp LGUI &smod LALT &smod LCTRL &kp LSHFT &sk RALT  &kp PG_UP &kp LS(LEFT) &kp LS(DOWN) &kp LS(UP) &kp LS(RIGHT) &kp BSPC
    &kp LCTRL &none    &kp RCTRL &none     &none     &none  &kp HOME  &kp LEFT     &kp DOWN     &kp UP     &kp RIGHT     &kp END
    &kp LSHFT &none    &none    &none     &none     &none  &kp PG_DN &kp LC(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LC(RIGHT) &kp DEL
                       &none    &trans    &none     &kp SPACE &mo NUM &kp RET
