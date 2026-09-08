@@ -17,6 +17,17 @@
 
 / {
 
+    behaviors {
+        smod: sticky_mod {
+            compatible = "zmk,behavior-sticky-key";
+            #binding-cells = <1>;
+            bindings = <&kp>;
+            release-after-ms = <1500>;
+            lazy;
+            ignore-modifiers;
+        };
+    };
+
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
@@ -49,22 +60,15 @@
 // Hold left NAV thumb. Application navigation lives on the right hand.
 //
 // | TAB | GUI | ALT | CTRL| SHFT| ALTGR |   | PGUP| S-← | S-↓ | S-↑ | S-→ | BKSP |
-// |CTRL |     |     |     |     |     |   | HOME|  ←  |  ↓  |  ↑  |  →  | END  |
+// |CTRL |     | RCTRL |     |     |     |   | HOME|  ←  |  ↓  |  ↑  |  →  | END  |
 // |SHFT |     |     |     |     |     |   | PGDN| C-← | A-← | A-→ | C-→ | DEL  |
 //                    |     | NAV |     |   | SPC |     | RET |
         display-name = "Nav";
         bindings = <
-   &kp TAB   &kp LGUI &kp LALT &kp LCTRL &kp LSHFT &sk RALT
-             &kp PG_UP &kp LS(LEFT) &kp LS(DOWN) &kp LS(UP) &kp LS(RIGHT) &kp BSPC
-
-   &kp LCTRL &none    &none    &none     &none     &none
-             &kp HOME  &kp LEFT     &kp DOWN     &kp UP     &kp RIGHT     &kp END
-
-   &kp LSHFT &none    &none    &none     &none     &none
-             &kp PG_DN &kp LC(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LC(RIGHT) &kp DEL
-
-                    &none &trans &none
-                                 &kp SPACE &mo NUM &kp RET
+   &kp TAB   &kp LGUI &mod LALT &mod LCTRL &kp LSHFT &sk RALT  &kp PG_UP &kp LS(LEFT) &kp LS(DOWN) &kp LS(UP) &kp LS(RIGHT) &kp BSPC
+   &kp LCTRL &none    &kp RCTRL &none     &none     &none  &kp HOME  &kp LEFT     &kp DOWN     &kp UP     &kp RIGHT     &kp END
+   &kp LSHFT &none    &none    &none     &none     &none  &kp PG_DN &kp LC(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LC(RIGHT) &kp DEL
+                      &none    &trans    &none     &kp SPACE &mo NUM &kp RET
                         >;
                 };
 
