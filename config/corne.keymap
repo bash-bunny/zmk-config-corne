@@ -121,7 +121,7 @@
                         &none          &kp LG(LA(H))          &kp LG(LA(J))          &kp LG(LA(K))          &kp LG(LA(L))       &none
 
    &kp LG(LC(LS(J)))    &kp LG(LBKT)  &kp LG(R)     &kp LG(F)     &kp LG(RBKT)  &kp LG(LC(LS(K)))
-                        &none          &none          &none          &none          &none       &none
+                        &kp LG(M)          &kp LG(E)          &none          &none          &none       &none
 
                     &kp LG(LC(J)) &none &kp LG(LC(K))
                                       &none &none &trans
